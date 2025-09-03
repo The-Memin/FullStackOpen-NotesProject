@@ -1,0 +1,10 @@
+{
+  "name": "fullstackopen-notesproject",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "test:e2e-playwright": "pnpm --filter playwright-tests test"
+  }
+}
