@@ -1,8 +1,8 @@
 const loginWith = async (page, username, password)  => {
-  await page.getByRole('button', { name: 'log in' }).click()
-  await page.getByTestId('username').fill(username)
-  await page.getByTestId('password').fill(password)
-  await page.getByRole('button', { name: 'login' }).click()
+    await page.getByRole('button', { name: 'log in' }).click()
+    await page.getByTestId('username').fill(username)
+    await page.getByTestId('password').fill(password)
+    await page.getByRole('button', { name: 'login' }).click()
 }
 
 const createNote = async (page, content) => {
@@ -12,4 +12,10 @@ const createNote = async (page, content) => {
     await page.getByText(content).waitFor()
 }
 
-export { loginWith, createNote }
+const TEST_USER = {
+    name: 'TestUser',
+    username: 'test-user',
+    password: 'password123**'
+}
+
+export { loginWith, createNote, TEST_USER }

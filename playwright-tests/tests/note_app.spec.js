@@ -1,6 +1,5 @@
-const { test, expect, describe, beforeEach } = require('@playwright/test');
-const { TEST_USER } = require('./constants');
-const { loginWith, createNote } = require('./helper');
+const { test, expect, describe, beforeEach } = require('@playwright/test')
+const { loginWith, createNote, TEST_USER } = require('./helper')
 
 describe('Note app', () => {
     beforeEach(async ({ page, request }) => {
@@ -54,7 +53,7 @@ describe('Note app', () => {
             createNote(page, 'a note created by playwright')
             await expect(page.getByText('a note created by playwright')).toBeVisible()
         })
-        
+
         describe('and a note exists', () => {
             beforeEach(async ({ page }) => {
                 createNote(page, 'another note created by playwright')
@@ -75,10 +74,10 @@ describe('Note app', () => {
             test('importance can be changed', async ({ page }) => {
                 const otherNoteText = await page.getByText('second note')
                 const otherdNoteElement = await otherNoteText.locator('..')
-                
+
                 await otherdNoteElement.getByRole('button', { name: 'make not important' }).click()
                 await expect(otherdNoteElement.getByText('make important')).toBeVisible()
-                })
             })
+        })
     })
 })
