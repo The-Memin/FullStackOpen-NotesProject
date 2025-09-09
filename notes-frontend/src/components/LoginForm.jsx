@@ -23,6 +23,7 @@ const LoginForm = ({ login }) => {
           username
           <input
             data-testid='username'
+            id='username'
             value={username}
             onChange={({ target }) => handleUsernameChange(target.value)}
           />
@@ -31,12 +32,13 @@ const LoginForm = ({ login }) => {
           password
           <input
             data-testid='password'
+            id='password'
             type="password"
             value={password}
             onChange={({ target }) => handlePasswordChange(target.value)}
           />
         </div>
-        <button type="submit">login</button>
+        <button id='login-button' type="submit">login</button>
       </form>
     </div>
   )

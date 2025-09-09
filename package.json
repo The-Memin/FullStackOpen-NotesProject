@@ -3,8 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev:frontend": "pnpm --filter frontend dev",
-    "dev:backend": "pnpm --filter backend dev",
-    "test:e2e-playwright": "pnpm --filter playwright-tests test"
+    "dev:frontend": "cd notes-frontend && npm run dev",
+    "dev:backend": "cd notes-backend && npm run dev",
+    "build:frontend": "cd notes-frontend && npm run build",
+    "start:backend": "cd notes-backend && npm start",
+    "test:e2e-playwright": "cd playwright-tests && npm run test"
   }
 }
